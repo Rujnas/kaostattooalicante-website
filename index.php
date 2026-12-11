@@ -143,7 +143,7 @@ $SEO = [
 
 // Asset cache-busting version: bump when script.js or styles change so
 // browsers (and LiteSpeed) refetch them instead of serving stale copies.
-$ASSET_VER = '20261116b';
+$ASSET_VER = '20261211';
 
 $meta   = $SEO[$pageId][$lang] ?? $SEO['home'][$lang];
 $title  = $meta['title'];
@@ -3547,7 +3547,7 @@ function pageUrl($pageId, $qs = '') {
                 <div class="footer-powered">
                     <span class="powered-label"><span lang="es">Desarrollado por:</span><span lang="en">Powered by:</span></span>
                     <a href="https://www.instagram.com/laemestudios?utm_source=qr&igsh=YWg5d2s5azRxNW5j" target="_blank" rel="noopener noreferrer" class="powered-brand">
-                        <img src="images/logo_laM_nobg.webp" alt="La M Studios logo" class="powered-logo" width="500" height="500" loading="lazy" decoding="async">
+                        <img src="images/logo_laM_studios.webp?v=<?php echo $ASSET_VER; ?>" alt="La M Studios logo" class="powered-logo" width="500" height="500" loading="lazy" decoding="async">
                         <span class="powered-name">La M Studios</span>
                     </a>
                 </div>

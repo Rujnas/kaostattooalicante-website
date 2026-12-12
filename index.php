@@ -143,7 +143,7 @@ $SEO = [
 
 // Asset cache-busting version: bump when script.js or styles change so
 // browsers (and LiteSpeed) refetch them instead of serving stale copies.
-$ASSET_VER = '20261211';
+$ASSET_VER = '20261212';
 
 $meta   = $SEO[$pageId][$lang] ?? $SEO['home'][$lang];
 $title  = $meta['title'];
@@ -257,11 +257,17 @@ function pageUrl($pageId, $qs = '') {
     // 4. Gestor de consentimiento interno
     (function() {
         var KEY = 'kaos-consent';
+        var memConsent = savedConsent;
         window.kaosConsent = {
             get: function() {
-                try { return localStorage.getItem(KEY); } catch (e) { return null; }
+                try {
+                    var v = localStorage.getItem(KEY);
+                    if (v === 'accepted' || v === 'rejected') { memConsent = v; return v; }
+                } catch (e) {}
+                return memConsent;
             },
             set: function(value) {
+                memConsent = value;
                 try { localStorage.setItem(KEY, value); } catch (e) {}
             },
             acceptCallbacks: [],
@@ -445,8 +451,8 @@ function pageUrl($pageId, $qs = '') {
                 <img src="images/logo_perro-nobackground.webp" alt="Kaos Tattoo Logo" class="mobile-menu-logo" width="500" height="500">
             </button>
         </div>
-        <div class="mobile-menu-overlay" aria-hidden="true"></div>
     </nav>
+    <div class="mobile-menu-overlay" aria-hidden="true"></div>
 
     <main class="main-content">
         <div id="home" class="page<?php echo pageActive('home', $pageId); ?>">

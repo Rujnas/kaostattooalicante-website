@@ -1481,7 +1481,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         window.addEventListener('resize', () => {
-            if (!isMobileViewport()) {
+            if (!window.matchMedia('(max-width: 1024px)').matches) {
                 closeMobileMenu();
             }
         });

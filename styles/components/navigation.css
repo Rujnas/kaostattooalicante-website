@@ -379,6 +379,7 @@
         top: var(--navbar-height);
         right: 0;
         left: 0;
+        z-index: var(--z-header);
         flex-direction: column;
         gap: 1rem;
         padding: 0;
@@ -394,7 +395,9 @@
     .nav-menu.styles-submenu-scroll {
         bottom: 0;
         height: calc(100vh - var(--navbar-height));
+        height: calc(100dvh - var(--navbar-height));
         max-height: calc(100vh - var(--navbar-height));
+        max-height: calc(100dvh - var(--navbar-height));
         overflow: hidden;
         z-index: var(--z-header);
     }
@@ -425,6 +428,13 @@
         padding: 2rem 1.5rem 3rem;
         opacity: 1;
         pointer-events: auto;
+    }
+
+    .nav-menu.is-open:not(.styles-submenu-scroll) {
+        max-height: calc(100vh - var(--navbar-height));
+        max-height: calc(100dvh - var(--navbar-height));
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .nav-menu > li {

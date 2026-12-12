@@ -63,17 +63,7 @@ def build():
     # Minify
     css = re.sub(r"/\*.*?\*/", "", bundle_css, flags=re.DOTALL)
     css = re.sub(r"\s+", " ", css)
-
-    def protect_calc(match):
-        inner = match.group(0)
-        inner = inner.replace("+", " __PLUS__ ")
-        inner = inner.replace("-", " __MINUS__ ")
-        return inner
-
-    css = re.sub(r"calc\([^)]+\)", protect_calc, css)
     css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
-    css = css.replace("__PLUS__", " + ")
-    css = css.replace("__MINUS__", " - ")
     css = css.replace(";}", "}")
     minified_css = css.strip()
 

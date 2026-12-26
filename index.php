@@ -3552,7 +3552,7 @@ function pageUrl($pageId, $qs = '') {
             <div class="footer-content">
                 <div class="footer-powered">
                     <span class="powered-label"><span lang="es">Desarrollado por:</span><span lang="en">Powered by:</span></span>
-                    <a href="https://www.instagram.com/laemestudios?utm_source=qr&igsh=YWg5d2s5azRxNW5j" target="_blank" rel="noopener noreferrer" class="powered-brand">
+                    <a href="https://laemestudios.com/" target="_blank" rel="noopener noreferrer" class="powered-brand">
                         <img src="images/logo_laM_studios.webp?v=<?php echo $ASSET_VER; ?>" alt="La M Studios logo" class="powered-logo" width="500" height="500" loading="lazy" decoding="async">
                         <span class="powered-name">La M Studios</span>
                     </a>
